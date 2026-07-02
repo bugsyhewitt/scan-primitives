@@ -1,0 +1,31 @@
+scan-primitives
+Copyright (c) 2026 Bugsy Hewitt
+Licensed under the MIT License (see LICENSE).
+
+=============================================================================
+ABOUT
+=============================================================================
+
+scan-primitives is a shared library for the necromancer suite of
+offensive-security tools. It provides the safety-critical scope engine and the
+scope-enforcing, rate-limited, proxy-capable async HTTP client that the
+web-tier tools (wraith, doppelganger, reaper) build on. It centralizes the
+scope-matching logic that was previously copy-pasted into enshroud and covenant
+so there is one audited implementation with one shared test suite.
+
+=============================================================================
+DEPENDENCIES
+=============================================================================
+
+This library depends on httpx (BSD-3-Clause) at runtime. All other code is
+originally authored by the necromancer suite project.
+
+=============================================================================
+SCOPE
+=============================================================================
+
+scan-primitives serves well-formed baseline/auth HTTP traffic. It does not do
+raw-socket or raw-frame sending (doppelganger and reaper own their raw engines)
+and it does not define the finding schema (deferred to a future
+web-finding-schema library). Response content fetched through the client is
+untrusted data and is never executed or evaluated by this library.
